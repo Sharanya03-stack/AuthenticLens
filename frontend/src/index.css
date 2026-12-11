@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-graphite: #202321;
+  --bg-charcoal: #292D2A;
+  --surface-ivory: #F2F0E9;
+  --surface-warm-white: #FAF9F5;
+  --text-primary: #202321;
+  --text-secondary: #777D78;
+  --accent-copper: #B8794B;
+  --border-warm: #D8D5CC;
+  --divider-stone: #E6E3DA;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--surface-ivory);
+  }
+
+  body {
+    background-color: var(--surface-ivory);
+    color: var(--text-primary);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-ivory-50 border border-stone-300 rounded-lg shadow-subtle;
+  }
+
+  .surface-inset {
+    @apply bg-ivory-100/75 border border-stone-200 rounded-md;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-graphite-900 px-4 py-2 text-[13.5px] font-medium text-ivory-50 transition-colors duration-150 hover:bg-graphite-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100 disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-copper-500 px-4 py-2 text-[13.5px] font-medium text-ivory-50 transition-colors duration-150 hover:bg-copper-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100 disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-stone-300 bg-ivory-50 px-3.5 py-2 text-[13px] font-medium text-graphite-900 transition-colors duration-150 hover:bg-ivory-200 hover:border-stone-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper-500 focus-visible:ring-offset-1 disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-semantic-fakeBorder bg-semantic-fakeBg px-3.5 py-2 text-[13px] font-medium text-semantic-fakeText transition-colors duration-150 hover:bg-[#F2DFDF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-semantic-fakeText focus-visible:ring-offset-1 disabled:opacity-45 disabled:cursor-not-allowed;
+  }
+
+  .field-input {
+    @apply rounded-md border border-stone-300 bg-ivory-50 px-3 py-2 text-[13.5px] text-graphite-900 placeholder:text-muted-400 transition-colors duration-150 focus:border-copper-500 focus:outline-none focus:ring-2 focus:ring-copper-500/20 disabled:bg-ivory-200/70 disabled:text-muted-500;
+  }
+
+  .section-heading {
+    @apply text-[18px] font-semibold tracking-[-0.015em] text-graphite-900;
+  }
+
+  .card-heading {
+    @apply text-[15px] font-semibold tracking-[-0.01em] text-graphite-900;
+  }
+
+  .table-header-cell {
+    @apply px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-500;
+  }
+
+  .meta-mono {
+    @apply font-mono text-[12px] text-muted-600;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F2F0E9;
+}
+::-webkit-scrollbar-thumb {
+  background: #C3BFB3;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #929893;
+}

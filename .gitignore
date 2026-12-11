@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Backend runtime state
+backend/tmp_uploads/
+backend/data/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Generated sample test media & restricted local benchmark datasets
+sample_media/
+datasets/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
